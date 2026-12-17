@@ -63,12 +63,22 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 .shots figure{margin:0}
 .shots img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
 .shots figcaption{font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:14px;color:var(--muted);margin-top:6px}
+.featured-project{margin:28px 0 42px}
+.featured-project .section-kicker{font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.featured-project .proj{padding:clamp(22px,4vw,34px);border:1px solid var(--accent);box-shadow:0 8px 26px rgba(37,41,35,.06)}
+.featured-project .proj h3{font-size:clamp(23px,3vw,29px)}
+.featured-project .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.featured-project .shots img{aspect-ratio:16/9;object-fit:cover}
+.featured-project .project-link{margin-top:22px}
+.project-divider{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:24px 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 22px}
+.project-divider span{font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:clamp(19px,2.5vw,24px);font-weight:700;line-height:1.25}
+.project-divider p{max-width:330px;margin:0;color:var(--muted);font-size:15px;text-align:right}
 .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .project-grid .proj{display:flex;flex-direction:column;align-items:flex-start}
 .project-grid .proj p:not(.tag){font-size:17px}
 .project-grid .chips{margin-top:auto;padding-top:10px}
 .project-grid .btn{margin-top:8px}
-@media(max-width:560px){.row{grid-template-columns:1fr}}
+@media(max-width:560px){.row{grid-template-columns:1fr}.featured-project .shots{grid-template-columns:1fr}.project-divider{display:block}.project-divider p{text-align:left;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.tok{transition:none}}
 </style>
 </head>
@@ -109,8 +119,10 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 
 <section id="projects">
   <h2>Selected projects</h2>
-  <p class="meta">A selection of practical projects across machine learning, NLP, MLOps, and CI/CD. Each card links to its source code and README.</p>
-  <div class="project-grid">
+  <p class="meta">A selection of my work in web development, artificial intelligence, machine learning, and ML engineering.</p>
+
+  <div class="featured-project">
+    <div class="section-kicker">Featured web project</div>
     <article class="proj">
       <p class="tag">Web application · 2026</p>
       <h3>Ilia Plan: bilingual company website with a project-controls dashboard</h3>
@@ -122,7 +134,15 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
         <figure><img src="assets/ilia-plan-home.jpg" width="1280" height="720" loading="lazy" alt="Ilia Plan home page: dark hero section with an S-curve chart, navigation and a consultation button"><figcaption>Home page, English version</figcaption></figure>
         <figure><img src="assets/ilia-plan-dashboard.jpg" width="1280" height="720" loading="lazy" alt="Ilia Plan sample project-controls dashboard with key indicators and an S-curve of planned versus actual progress"><figcaption>Sample dashboard with demo data</figcaption></figure>
       </div>
+      <p class="project-link"><a class="btn alt" href="https://github.com/Pooriya1998/ilia-plan" target="_blank" rel="noopener">View project</a></p>
     </article>
+  </div>
+
+  <div class="project-divider">
+    <span>AI, machine learning &amp; engineering</span>
+    <p>Models, NLP experiments, computer vision, MLOps workflows, and CI/CD automation.</p>
+  </div>
+  <div class="project-grid">
     <article class="proj">
       <p class="tag">NLP · Text classification</p>
       <h3>Persian Price Mention Classification</h3>
