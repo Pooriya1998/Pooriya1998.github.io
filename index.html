@@ -112,6 +112,18 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   <p class="meta">A selection of practical projects across machine learning, NLP, MLOps, and CI/CD. Each card links to its source code and README.</p>
   <div class="project-grid">
     <article class="proj">
+      <p class="tag">Web application · 2026</p>
+      <h3>Ilia Plan: bilingual company website with a project-controls dashboard</h3>
+      <p>A corporate website for a project management and project controls consultancy, in Persian (right-to-left) and English. The team edits services, articles, portfolio items and site settings from an admin panel, and visitors reach the company through a contact form with spam protection.</p>
+      <p>Its main feature is an interactive sample report: S-curve, manpower, material consumption, financial progress, a Gantt chart and a delay register. All figures come from the database, and indicators such as SPI and CPI are calculated from the weekly data.</p>
+      <p>I defined the requirements and design direction and built it with AI assistance (Claude). It ships with Docker, MariaDB and 22 automated tests.</p>
+      <ul class="chips"><li>Python</li><li>Django</li><li>MariaDB / MySQL</li><li>Docker</li><li>Chart.js</li><li>i18n and RTL</li><li>SEO</li></ul>
+      <div class="shots">
+        <figure><img src="assets/ilia-plan-home.jpg" width="1280" height="720" loading="lazy" alt="Ilia Plan home page: dark hero section with an S-curve chart, navigation and a consultation button"><figcaption>Home page, English version</figcaption></figure>
+        <figure><img src="assets/ilia-plan-dashboard.jpg" width="1280" height="720" loading="lazy" alt="Ilia Plan sample project-controls dashboard with key indicators and an S-curve of planned versus actual progress"><figcaption>Sample dashboard with demo data</figcaption></figure>
+      </div>
+    </article>
+    <article class="proj">
       <p class="tag">NLP · Text classification</p>
       <h3>Persian Price Mention Classification</h3>
       <p>A Persian comment-classification project that identifies whether a product review mentions its price. The Multinomial Naive Bayes classifier is implemented from scratch, including token counts, class priors, and Laplace smoothing.</p>
