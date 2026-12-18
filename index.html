@@ -8,16 +8,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Deeper warm-neutral palette for reduced daytime glare */
-  --bg:#deddd4; --surface:#d2d3c9; --ink:#242820; --muted:#555c52; --line:#c3c6b9;
-  --accent:#315d55; --accent-soft:#cbd8cf; --sun:#315d55;
+  /* Dark theme is the default for new visitors */
+  --bg:#121316; --surface:#1b1d22; --ink:#eceef2; --muted:#9ea4b0; --line:#2c2f36;
+  --accent:#7ba3ff; --accent-soft:#1d2640; --sun:#7ba3ff;
+  color-scheme:dark;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#121316; --surface:#1b1d22; --ink:#eceef2; --muted:#9ea4b0; --line:#2c2f36; --accent:#7ba3ff; --accent-soft:#1d2640; --sun:#7ba3ff;}
+:root[data-theme="light"]{
+  --bg:#deddd4; --surface:#d2d3c9; --ink:#242820; --muted:#555c52; --line:#c3c6b9;
+  --accent:#315d55; --accent-soft:#cbd8cf; --sun:#315d55;
+  color-scheme:light;
 }
-:root[data-theme="dark"]{--bg:#121316; --surface:#1b1d22; --ink:#eceef2; --muted:#9ea4b0; --line:#2c2f36; --accent:#7ba3ff; --accent-soft:#1d2640; --sun:#7ba3ff;}
-html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="dark"]{color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;transition:background .3s,color .3s;background:var(--bg);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.6}
 .wrap{max-width:860px;margin:0 auto;padding:0 24px}
@@ -244,7 +247,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function step(){if(i<t.length){t[i].classList.add('on');var j=i;setTimeout(function(){t[j].classList.remove('on')},500);i++;setTimeout(step,420)}}
 setTimeout(step,500)})();
 (function(){var r=document.documentElement,b=document.getElementById('mode');
-function cur(){return r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function cur(){return r.getAttribute('data-theme')||'dark'}
 function paint(){var d=cur()==='dark';b.textContent=d?'\u2600 Day':'\u263E Night';b.setAttribute('aria-label',d?'Switch to day mode':'Switch to night mode')}
 try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')r.setAttribute('data-theme',s)}catch(e){}
 paint();
