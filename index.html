@@ -82,6 +82,80 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 .project-grid .chips{margin-top:auto;padding-top:10px}
 .project-grid .btn{margin-top:8px}
 @media(max-width:560px){.row{grid-template-columns:1fr}.featured-project .shots{grid-template-columns:1fr}.project-divider{display:block}.project-divider p{text-align:left;margin-top:8px}}
+
+/* Mobile layout: keep the desktop design unchanged */
+@media (max-width: 640px) {
+  body { font-size: 17px; line-height: 1.65; }
+  .wrap { width: 100%; padding-left: 18px; padding-right: 18px; }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    justify-content: stretch;
+    padding: 14px 0 18px;
+    font-size: 14px;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 7px 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  nav .mode {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    min-height: 42px;
+    margin-top: 2px;
+    font-size: 15px;
+  }
+  .hero { padding: 28px 0 42px; }
+  .id { gap: 18px; align-items: center; margin-bottom: 18px; }
+  .photo { width: 112px; height: 112px; }
+  .tokens { gap: 7px; margin-bottom: 0; }
+  .tok { font-size: clamp(23px, 7vw, 34px); border-width: 1.5px; }
+  .lede { margin-top: 20px; font-size: 19px; line-height: 1.5; }
+  .meta { font-size: 15px; line-height: 1.55; }
+  section { padding: 38px 0; scroll-margin-top: 12px; }
+  h2 { font-size: 25px; margin-bottom: 17px; }
+  .areas { grid-template-columns: 1fr; gap: 11px; }
+  .area { padding: 15px 16px; }
+  .area h3 { font-size: 18px; }
+  .area p, .row p, .proj p { font-size: 16px; }
+  .row { grid-template-columns: 1fr; gap: 3px; padding: 14px 0; }
+  .row h3 { font-size: 19px; }
+  .when { font-size: 14px; }
+  .featured-project { margin: 22px 0 32px; }
+  .featured-project .proj, .proj { padding: 19px; }
+  .featured-project .proj h3 { font-size: 23px; }
+  .featured-project .shots { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
+  .featured-project .shots img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .project-divider { display: block; padding: 20px 0 14px; }
+  .project-divider span { display: block; font-size: 20px; }
+  .project-divider p { margin-top: 7px; text-align: left; font-size: 14px; }
+  .project-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .proj h3 { font-size: 21px; }
+  .proj .tag { font-size: 13px; }
+  .chips { gap: 7px; }
+  .chips li { font-size: 14px; padding: 6px 12px; }
+  .btn, .btn.alt { min-height: 44px; padding: 10px 16px; font-size: 15px; }
+  #contact p:last-child { display: flex; flex-wrap: wrap; gap: 10px; }
+  #contact p:last-child .btn { margin: 0; }
+  footer { padding: 28px 0 36px; font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .wrap { padding-left: 14px; padding-right: 14px; }
+  .id { gap: 13px; }
+  .photo { width: 92px; height: 92px; }
+  .tok { font-size: 22px; }
+  .featured-project .proj, .proj { padding: 16px; }
+  nav { gap: 6px; font-size: 13px; }
+}
+
 @media(prefers-reduced-motion:reduce){.tok{transition:none}}
 </style>
 </head>
