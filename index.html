@@ -27,6 +27,9 @@ body{margin:0;transition:background .3s,color .3s;background:var(--bg);color:var
 .wrap{max-width:860px;margin:0 auto;padding:0 24px}
 h1,h2,h3,.sans{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
 nav{display:flex;align-items:center;gap:22px;justify-content:flex-end;padding:22px 0;font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:16px}
+.menu-toggle{display:none}
+.nav-panel{display:flex;align-items:center;gap:22px;justify-content:flex-end}
+
 nav a{color:var(--muted);text-decoration:none}
 nav a:hover,nav a:focus-visible{color:var(--accent)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -88,35 +91,32 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 @media (max-width: 640px) {
   body { font-size: 17px; line-height: 1.65; }
   .wrap { width: 100%; padding-left: 18px; padding-right: 18px; }
-  nav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    justify-content: stretch;
-    padding: 14px 0 18px;
-    font-size: 14px;
+  nav#site-nav {
+    position: relative; display: flex; justify-content: flex-end; align-items: center;
+    padding: 14px 0; min-height: 58px; z-index: 20;
   }
-  nav a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 7px 4px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    text-align: center;
-    white-space: nowrap;
+  .menu-toggle {
+    display: flex; width: 46px; height: 44px; padding: 10px;
+    flex-direction: column; justify-content: center; gap: 5px;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--surface); color: var(--ink); cursor: pointer;
   }
-@media (max-width: 640px) {
-  nav .lang-toggle { grid-column: auto; min-height: 42px; margin-top: 2px; font-size: 15px; }
-}
-  nav .mode {
-    grid-column: 1 / -1;
-    justify-self: stretch;
-    min-height: 42px;
-    margin-top: 2px;
-    font-size: 15px;
+  .menu-toggle span { display:block; height:2px; width:100%; border-radius:2px; background:currentColor; }
+  .nav-panel {
+    display: none; position: absolute; top: calc(100% - 2px); right: 0; left: 0;
+    padding: 12px; gap: 7px; flex-direction: column; align-items: stretch;
+    border: 1px solid var(--line); border-radius: 13px;
+    background: var(--surface); box-shadow: 0 14px 34px rgba(0,0,0,.22);
   }
+  nav#site-nav.menu-open .nav-panel { display:flex; }
+  .nav-panel a, .nav-panel .mode {
+    display:flex; align-items:center; justify-content:center;
+    width:100%; min-height:44px; padding:9px 12px;
+    border:1px solid var(--line); border-radius:8px;
+    text-align:center; font-size:15px; color:var(--ink);
+    background:transparent; text-decoration:none;
+  }
+  .nav-panel .mode { cursor:pointer; }
   .hero { padding: 28px 0 42px; }
   .id { gap: 18px; align-items: center; margin-bottom: 18px; }
   .photo { width: 112px; height: 112px; }
@@ -188,7 +188,7 @@ html[dir="rtl"] .btn { letter-spacing:0; }
 </head>
 <body>
 <div class="wrap">
-<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#path">Experience</a><a href="#contact">Contact</a><button class="mode" id="mode" type="button"></button><button class="mode lang-toggle" id="language" type="button" aria-label="Switch language to Persian">فارسی</button></nav>
+<nav id="site-nav"><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open navigation menu"><span></span><span></span><span></span></button><div class="nav-panel" id="nav-panel"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#path">Experience</a><a href="#contact">Contact</a><button class="mode" id="mode" type="button"></button><button class="mode lang-toggle" id="language" type="button" aria-label="Switch language to Persian">FA</button></div></nav>
 
 <header class="hero">
   <div class="id">
@@ -347,6 +347,14 @@ document.getElementById('y').textContent=new Date().getFullYear();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function step(){if(i<t.length){t[i].classList.add('on');var j=i;setTimeout(function(){t[j].classList.remove('on')},500);i++;setTimeout(step,420)}}
 setTimeout(step,500)})();
+(function(){
+ var nav=document.getElementById('site-nav'),toggle=document.getElementById('menu-toggle'),panel=document.getElementById('nav-panel');
+ function closeMenu(){nav.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label',document.documentElement.lang==='fa'?'باز کردن منو':'Open navigation menu')}
+ toggle.addEventListener('click',function(){var open=!nav.classList.contains('menu-open');nav.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?(document.documentElement.lang==='fa'?'بستن منو':'Close navigation menu'):(document.documentElement.lang==='fa'?'باز کردن منو':'Open navigation menu'))});
+ panel.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+ window.addEventListener('resize',function(){if(window.innerWidth>640)closeMenu()});
+})();
 (function(){var r=document.documentElement,b=document.getElementById('mode');
 function cur(){return r.getAttribute('data-theme')||'dark'}
 function paint(){var d=cur()==='dark';b.textContent=d?'\u2600 Day':'\u263E Night';b.setAttribute('aria-label',d?'Switch to day mode':'Switch to night mode')}
