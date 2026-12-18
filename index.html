@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pouriya Rahimzadeh | AI &amp; Machine Learning Engineer</title><meta name="description" content="Portfolio of Pouriya Rahimzadeh — computer engineer focused on applied machine learning, Persian NLP, MLOps, and CI/CD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -156,12 +157,35 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   nav { gap: 6px; font-size: 13px; }
 }
 
+
+/* Persian language support */
+html[dir="rtl"] body,
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3,
+html[dir="rtl"] .sans, html[dir="rtl"] nav, html[dir="rtl"] .btn,
+html[dir="rtl"] .mode, html[dir="rtl"] .tok, html[dir="rtl"] .when,
+html[dir="rtl"] .chips li, html[dir="rtl"] .proj .tag,
+html[dir="rtl"] .featured-project .section-kicker,
+html[dir="rtl"] .shots figcaption {
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+}
+html[dir="rtl"] body { line-height:1.9; }
+html[dir="rtl"] .project-divider p { text-align:left; }
+html[dir="rtl"] .row { text-align:right; }
+html[dir="rtl"] .when { direction:rtl; }
+html[dir="rtl"] .proj .chips { direction:rtl; }
+html[dir="rtl"] .project-link, html[dir="rtl"] #contact p:last-child { direction:rtl; }
+html[dir="rtl"] .btn { letter-spacing:0; }
+@media (max-width:640px) {
+  html[dir="rtl"] .project-divider p { text-align:right; }
+  html[dir="rtl"] nav a { white-space:normal; }
+}
+
 @media(prefers-reduced-motion:reduce){.tok{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#path">Experience</a><a href="#contact">Contact</a><button class="mode" id="mode" type="button"></button></nav>
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#path">Experience</a><a href="#contact">Contact</a><button class="mode" id="mode" type="button"></button><button class="mode lang-toggle" id="language" type="button" aria-label="Switch language to Persian">فارسی</button></nav>
 
 <header class="hero">
   <div class="id">
@@ -326,6 +350,54 @@ function paint(){var d=cur()==='dark';b.textContent=d?'\u2600 Day':'\u263E Night
 try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')r.setAttribute('data-theme',s)}catch(e){}
 paint();
 b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}paint()})})();
+
+(function(){
+  var root=document.documentElement, button=document.getElementById('language');
+  var translations={"About":"درباره من","Skills":"مهارت‌ها","Projects":"پروژه‌ها","Experience":"سوابق","Contact":"تماس","Computer engineer building practical machine learning systems — from data and model development to reproducible pipelines and automation.":"مهندس کامپیوتر با تمرکز بر ساخت راهکارهای کاربردی یادگیری ماشین؛ از آماده‌سازی داده و توسعه مدل تا پایپ‌لاین‌های بازتولیدپذیر و خودکارسازی.","M.Sc. Computer Engineering · AI & Robotics · Thesis in progress":"کارشناسی ارشد مهندسی کامپیوتر · هوش مصنوعی و رباتیک · در حال انجام پایان‌نامه","I’m a computer engineer with a background in software development and a growing focus on applied artificial intelligence. I’m currently completing my M.Sc. in Computer Engineering, specialising in AI and Robotics, with my thesis remaining.":"من مهندس کامپیوتر هستم و پیشینه‌ای در توسعه نرم‌افزار دارم. در سال‌های اخیر تمرکزم را بر هوش مصنوعی کاربردی گذاشته‌ام. دانش‌آموخته دروس کارشناسی ارشد مهندسی کامپیوتر، گرایش هوش مصنوعی و رباتیک هستم و در حال حاضر روی پایان‌نامه‌ام کار می‌کنم.","Most of my recent work is hands-on: building classification and regression models, experimenting with Persian text processing, and turning notebook-based experiments into structured Python projects. I’m especially interested in the parts that make machine learning useful in practice — reliable preprocessing, evaluation, reproducibility, and serving predictions consistently.":"بخش عمده فعالیت‌های اخیرم عملی و پروژه‌محور بوده است: ساخت مدل‌های طبقه‌بندی و رگرسیون، آزمایش روش‌های پردازش متن فارسی و تبدیل تجربه‌های نوت‌بوکی به پروژه‌های ساخت‌یافته پایتون. به‌ویژه به جنبه‌هایی علاقه‌مندم که یادگیری ماشین را در دنیای واقعی قابل اتکا می‌کنند؛ مانند پیش‌پردازش داده، ارزیابی، بازتولیدپذیری و ارائه پایدار پیش‌بینی‌ها.","I also enjoy the engineering around ML. My projects include Docker-based workflows and GitHub Actions pipelines for validation, build metadata, testing, cleanup, and reporting. My earlier experience in IT management and web development has shaped the way I approach these problems: with an eye on maintainability, clear structure, and how the pieces work together.":"به مهندسی پیرامون یادگیری ماشین نیز علاقه دارم. پروژه‌هایم شامل گردش‌کارهای مبتنی بر Docker و پایپ‌لاین‌های GitHub Actions برای اعتبارسنجی، تولید فراداده ساخت، آزمون، پاک‌سازی و گزارش‌دهی هستند. تجربه قبلی من در مدیریت IT و توسعه وب نیز بر رویکردم اثر گذاشته است: توجه به نگهداشت‌پذیری، ساختار روشن و هماهنگی اجزای سیستم.","Skills & tools":"مهارت‌ها و ابزارها","Programming & data":"برنامه‌نویسی و داده","Python, SQL, NumPy, Pandas, data cleaning, exploratory analysis":"Python، SQL، NumPy، Pandas، پاک‌سازی داده و تحلیل اکتشافی","Machine learning":"یادگیری ماشین","scikit-learn, classification, regression, KNN, Naive Bayes, model evaluation":"scikit-learn، طبقه‌بندی، رگرسیون، KNN، نایو بیز و ارزیابی مدل","AI & NLP":"هوش مصنوعی و پردازش زبان طبیعی","Persian text processing, NLP, deep learning concepts, PyTorch, TensorFlow, OpenCV":"پردازش متن فارسی، NLP، مفاهیم یادگیری عمیق، PyTorch، TensorFlow و OpenCV","ML engineering":"مهندسی یادگیری ماشین","Preprocessing pipelines, batch inference, model serialization, reproducibility":"پایپ‌لاین پیش‌پردازش، استنتاج دسته‌ای، سریال‌سازی مدل و بازتولیدپذیری","DevOps & automation":"دوآپس و خودکارسازی","Git, GitHub Actions, CI/CD, Docker, Docker Compose":"Git، GitHub Actions، CI/CD، Docker و Docker Compose","Development tools":"ابزارهای توسعه","Jupyter Notebook, Linux, PostgreSQL, GitHub":"Jupyter Notebook، Linux، PostgreSQL و GitHub","Selected projects":"پروژه‌های منتخب","A selection of my work in web development, artificial intelligence, machine learning, and ML engineering.":"منتخبی از فعالیت‌هایم در توسعه وب، هوش مصنوعی، یادگیری ماشین و مهندسی یادگیری ماشین.","Featured web project":"پروژه شاخص توسعه وب","Web application · 2026":"اپلیکیشن وب · ۲۰۲۶","Ilia Plan: bilingual company website with a project-controls dashboard":"ایلیا پلن: وب‌سایت دوزبانه به‌همراه داشبورد کنترل پروژه","A corporate website for a project management and project controls consultancy, in Persian (right-to-left) and English. The team edits services, articles, portfolio items and site settings from an admin panel, and visitors reach the company through a contact form with spam protection.":"وب‌سایت شرکتی یک مجموعه مشاوره مدیریت و کنترل پروژه به دو زبان فارسی (راست‌چین) و انگلیسی. تیم مجموعه می‌تواند خدمات، مقالات، نمونه‌کارها و تنظیمات سایت را از پنل مدیریت ویرایش کند و بازدیدکنندگان نیز از طریق فرم تماس مجهز به محافظت در برابر هرزنامه با شرکت ارتباط بگیرند.","Its main feature is an interactive sample report: S-curve, manpower, material consumption, financial progress, a Gantt chart and a delay register. All figures come from the database, and indicators such as SPI and CPI are calculated from the weekly data.":"قابلیت اصلی آن یک گزارش نمونه تعاملی است که نمودار S، منابع انسانی، مصرف مصالح، پیشرفت مالی، نمودار گانت و فهرست تأخیرها را نمایش می‌دهد. داده‌ها از پایگاه داده دریافت می‌شوند و شاخص‌هایی مانند SPI و CPI بر اساس اطلاعات هفتگی محاسبه می‌شوند.","I defined the requirements and design direction and built it with AI assistance (Claude). It ships with Docker, MariaDB and 22 automated tests.":"نیازمندی‌ها و مسیر طراحی را مشخص کردم و با کمک ابزار هوش مصنوعی Claude آن را توسعه دادم. پروژه با Docker و MariaDB اجرا می‌شود و دارای ۲۲ آزمون خودکار است.","Home page, English version":"صفحه اصلی، نسخه انگلیسی","Sample dashboard with demo data":"داشبورد نمونه با داده‌های آزمایشی","Visit live website":"مشاهده وب‌سایت","AI, machine learning & engineering":"هوش مصنوعی، یادگیری ماشین و مهندسی","Models, NLP experiments, computer vision, MLOps workflows, and CI/CD automation.":"مدل‌ها، آزمایش‌های پردازش زبان طبیعی، بینایی ماشین، گردش‌کارهای MLOps و خودکارسازی CI/CD.","NLP · Text classification":"پردازش زبان طبیعی · طبقه‌بندی متن","Persian Price Mention Classification":"تشخیص اشاره به قیمت در متون فارسی","A Persian comment-classification project that identifies whether a product review mentions its price. The Multinomial Naive Bayes classifier is implemented from scratch, including token counts, class priors, and Laplace smoothing.":"پروژه‌ای برای طبقه‌بندی دیدگاه‌های فارسی و تشخیص اینکه آیا یک نظر درباره محصول به قیمت آن اشاره می‌کند یا خیر. طبقه‌بند Multinomial Naive Bayes از پایه پیاده‌سازی شده و شامل شمارش واژه‌ها، احتمال پیشین کلاس‌ها و هموارسازی لاپلاس است.","View project":"مشاهده پروژه","Machine learning · Classification":"یادگیری ماشین · طبقه‌بندی","Pistachio Classification":"طبقه‌بندی پسته","A K-Nearest Neighbors model that distinguishes Kirmizi and Siirt pistachios using 16 morphological features, with stratified validation and feature standardization.":"مدلی مبتنی بر K-Nearest Neighbors برای تشخیص پسته‌های کله‌قوچی و سیئرت با استفاده از ۱۶ ویژگی مورفولوژیک، همراه با اعتبارسنجی طبقه‌بندی‌شده و استانداردسازی ویژگی‌ها.","MLOps · Regression":"MLOps · رگرسیون","Snapp ETA MLOps":"پروژه MLOps تخمین زمان رسیدن اسنپ","A configuration-driven Python package for driver arrival-time prediction, covering preprocessing, Gradient Boosting training, evaluation, batch prediction, and Docker-based execution.":"بسته‌ای پایتونی با تنظیمات مستقل برای پیش‌بینی زمان رسیدن راننده؛ شامل پیش‌پردازش، آموزش مدل Gradient Boosting، ارزیابی، پیش‌بینی دسته‌ای و اجرا با Docker.","Karnameh Used-Car Price Prediction":"پیش‌بینی قیمت خودرو کارکرده کارنامه","An end-to-end used-car pricing workflow built around a shared preprocessing and model pipeline, with training/serving parity checks and JSONL batch inference.":"گردش‌کاری سرتاسری برای پیش‌بینی قیمت خودرو کارکرده، با پایپ‌لاین مشترک پیش‌پردازش و مدل، بررسی یکسانی آموزش و سرویس‌دهی و استنتاج دسته‌ای با فرمت JSONL.","MLOps · Model packaging":"MLOps · بسته‌بندی مدل","Fidibo Rating MLOps":"پروژه MLOps پیش‌بینی امتیاز فیدیبو","A book-rating prediction pipeline that packages preprocessing, the trained estimator, and metadata into one artifact, checks environment compatibility, and supports batch inference.":"پایپ‌لاینی برای پیش‌بینی امتیاز کتاب که پیش‌پردازش، مدل آموزش‌دیده و فراداده را در یک خروجی واحد بسته‌بندی می‌کند، سازگاری محیط را می‌سنجد و از استنتاج دسته‌ای پشتیبانی می‌کند.","CI/CD · GitHub Actions":"CI/CD · GitHub Actions","Failure-Resilient Pipeline":"پایپ‌لاین مقاوم در برابر خطا","A hotel-search CI workflow with conditional end-to-end tests, dynamic versioning, cleanup that still runs after test failures, and a generated pipeline report.":"گردش‌کار CI برای جست‌وجوی هتل، با آزمون‌های انتها‌به‌انتها و شرطی، نسخه‌گذاری پویا، پاک‌سازی حتی پس از شکست آزمون‌ها و تولید گزارش پایپ‌لاین.","CI/CD · Validation":"CI/CD · اعتبارسنجی","Bazaar Manifest CI":"اعتبارسنجی مانیفست کافه‌بازار","A lightweight GitHub Actions workflow that validates Android application manifest JSON files and prevents invalid package names or version requirements from passing the main-branch checks.":"گردش‌کاری سبک با GitHub Actions برای اعتبارسنجی فایل‌های JSON مانیفست برنامه‌های اندرویدی و جلوگیری از عبور نام بسته یا الزامات نسخه نامعتبر از بررسی‌های شاخه اصلی.","CI/CD · Build automation":"CI/CD · خودکارسازی ساخت","Ad Gateway Build Metadata":"فراداده ساخت Ad Gateway","A GitHub Actions workflow that creates build metadata from runtime context, demonstrates environment-variable scope and overrides, and uploads the result as an artifact.":"گردش‌کاری با GitHub Actions که فراداده ساخت را از اطلاعات زمان اجرا تولید می‌کند، دامنه و بازنویسی متغیرهای محیطی را نشان می‌دهد و خروجی را به‌صورت artifact بارگذاری می‌کند.","Computer vision · Desktop app":"بینایی ماشین · اپلیکیشن دسکتاپ","Face Recognition":"تشخیص چهره","An earlier desktop application exploring facial recognition and image-based identity matching. It represents part of my background in computer vision and application development.":"یک اپلیکیشن دسکتاپ قدیمی‌تر برای بررسی تشخیص چهره و تطبیق هویت بر اساس تصویر؛ بخشی از تجربه من در بینایی ماشین و توسعه نرم‌افزار.","Background":"سوابق تحصیلی و حرفه‌ای","M.Sc. Computer Engineering · AI & Robotics":"کارشناسی ارشد مهندسی کامپیوتر · هوش مصنوعی و رباتیک","Islamic Azad University, Khorasgan Branch. Coursework completed; currently focused on the thesis.":"دانشگاه آزاد اسلامی، واحد خوراسگان. دروس دوره به پایان رسیده و در حال انجام پایان‌نامه هستم.","IT Manager · BI SUN":"مدیر فناوری اطلاعات · BI SUN","Worked across IT infrastructure, technical support, systems maintenance, network administration, and troubleshooting.":"فعالیت در حوزه زیرساخت فناوری اطلاعات، پشتیبانی فنی، نگهداری سیستم‌ها، مدیریت شبکه و عیب‌یابی.","Earlier period in the same role, supporting day-to-day IT operations.":"دوره قبلی فعالیت در همین جایگاه، با مسئولیت پشتیبانی از عملیات روزمره فناوری اطلاعات.","B.Sc. Computer Engineering":"کارشناسی مهندسی کامپیوتر","Islamic Azad University, Najafabad Branch.":"دانشگاه آزاد اسلامی، واحد نجف‌آباد.","Certifications":"گواهی‌نامه‌ها","Machine Learning Specialization":"تخصص یادگیری ماشین","Generative AI Language Modeling with Transformers":"مدل‌سازی زبان در هوش مصنوعی مولد با ترنسفورمرها","Google Prompting Essentials":"مبانی پرامپت‌نویسی گوگل","AI Automation and Agentic AI with n8n + ChatGPT + Gen AI":"خودکارسازی هوش مصنوعی و هوش مصنوعی عامل‌محور با n8n، ChatGPT و Gen AI","Task-Oriented Course in Data Analysis with Python":"دوره کاربردی تحلیل داده با پایتون","Languages: Persian (native), English (limited working).":"زبان‌ها: فارسی (زبان مادری)، انگلیسی (سطح کاری محدود).","Get in touch":"راه‌های ارتباطی","I’m interested in practical machine learning, AI engineering, MLOps, and software projects where thoughtful engineering makes a difference.":"به همکاری در پروژه‌های یادگیری ماشین کاربردی، مهندسی هوش مصنوعی، MLOps و توسعه نرم‌افزار علاقه‌مندم؛ به‌ویژه پروژه‌هایی که مهندسی دقیق در آن‌ها تفاوت ایجاد می‌کند.","Send an email":"ارسال ایمیل","LinkedIn":"لینکدین"};
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), nodes=[];
+  while(walker.nextNode()){
+    var node=walker.currentNode;
+    if(node.parentElement && !['SCRIPT','STYLE'].includes(node.parentElement.tagName) && node.nodeValue.trim()) nodes.push(node);
+  }
+  nodes.forEach(function(node){node.__english=node.nodeValue;});
+  var attributes=[];
+  document.querySelectorAll('[alt],[aria-label]').forEach(function(el){
+    attributes.push({el:el,alt:el.getAttribute('alt'),label:el.getAttribute('aria-label')});
+  });
+  function setLanguage(lang){
+    var isFa=lang==='fa';
+    root.lang=isFa?'fa':'en';
+    root.dir=isFa?'rtl':'ltr';
+    nodes.forEach(function(node){
+      var original=node.__english;
+      var trimmed=original.trim();
+      var translated=translations[trimmed];
+      if(isFa && translated){var lead=original.match(/^\\s*/)[0],tail=original.match(/\\s*$/)[0];node.nodeValue=lead+translated+tail;}
+      else node.nodeValue=original;
+    });
+    attributes.forEach(function(item){
+      if(item.alt!==null) item.el.setAttribute('alt',isFa?(translations[item.alt]||item.alt):item.alt);
+      if(item.label!==null) item.el.setAttribute('aria-label',isFa?(translations[item.label]||item.label):item.label);
+    });
+    button.textContent=isFa?'English':'فارسی';
+    button.setAttribute('aria-label',isFa?'Switch language to English':'Switch language to Persian');
+    try{localStorage.setItem('language',lang)}catch(e){}
+    var mode=document.getElementById('mode');
+    if(mode){
+      var dark=(root.getAttribute('data-theme')||'dark')==='dark';
+      mode.textContent=isFa?(dark?'☀ حالت روز':'☾ حالت شب'):(dark?'☀ Day':'☾ Night');
+      mode.setAttribute('aria-label',isFa?(dark?'تغییر به حالت روز':'تغییر به حالت شب'):(dark?'Switch to day mode':'Switch to night mode'));
+    }
+    document.title=isFa?'پوریا زاراسوندی رحیم‌زاده | مهندسی هوش مصنوعی و یادگیری ماشین':'Pouriya Rahimzadeh | AI & Machine Learning Engineer';
+    var description=document.querySelector('meta[name="description"]');
+    if(description) description.content=isFa?'نمونه‌کارهای پوریا رحیم‌زاده؛ مهندسی کامپیوتر با تمرکز بر هوش مصنوعی کاربردی، پردازش زبان فارسی، MLOps و CI/CD.':'Portfolio of Pouriya Rahimzadeh — computer engineer focused on applied machine learning, Persian NLP, MLOps, and CI/CD.';
+  }
+  button.addEventListener('click',function(){setLanguage(root.lang==='fa'?'en':'fa')});
+  var initial='en';
+  try{if(localStorage.getItem('language')==='fa') initial='fa'}catch(e){}
+  setLanguage(initial);
+})();
+
 </script>
 </body>
 </html>
